@@ -1,0 +1,15 @@
+# Configuración propia de cada servidor (credenciales de base de datos, etc.)
+config/config.local.php
+
+# Bitácoras y archivos generados
+storage/logs/*
+!storage/logs/.gitkeep
+error_log
+*.log
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
