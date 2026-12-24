@@ -12,8 +12,8 @@ RedirectMatch 404 /\.git
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{HTTP_HOST} ^app\.attendio\.mx$ [NC]
-RewriteCond %{REQUEST_URI} !^/iclock(/|$)
-RewriteCond %{REQUEST_URI} !^/\.well-known/
+# THE_REQUEST es la línea original de la petición: no cambia cuando la ruta se reescribe a index.php
+RewriteCond %{THE_REQUEST} !\s/+(iclock|\.well-known)[/?\s]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Carpetas internas: nunca se sirven directo
@@ -23,4 +23,4 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-RewriteRule ^ index.php [QSA,L]
+RewriteRule ^ index.php [QSA,END]
