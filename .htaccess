@@ -8,6 +8,14 @@ Options -Indexes
 </FilesMatch>
 RedirectMatch 404 /\.git
 
+# HTTPS para todo, excepto /iclock: muchos relojes ZKTeco solo hablan HTTP
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} ^app\.attendio\.mx$ [NC]
+RewriteCond %{REQUEST_URI} !^/iclock(/|$)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
 # Carpetas internas: nunca se sirven directo
 RewriteRule ^(app|config|database|storage)(/|$) - [F,L]
 

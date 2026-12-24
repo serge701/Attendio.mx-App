@@ -27,7 +27,9 @@ if (in_array('--fresh', $args, true)) {
     echo "· Base `$db` eliminada\n";
 }
 $exists = (bool) $pdo->query("SHOW DATABASES LIKE " . $pdo->quote($db))->fetchColumn();
-$pdo->exec("CREATE DATABASE IF NOT EXISTS `$db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+if (!$exists) {   // en hosting compartido la base ya existe (se crea en cPanel)
+    $pdo->exec("CREATE DATABASE IF NOT EXISTS `$db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+}
 $pdo->exec("USE `$db`");
 
 $hasTables = $exists && (bool) $pdo->query("SHOW TABLES LIKE 'companies'")->fetchColumn();
@@ -55,7 +57,7 @@ if (in_array('--demo', $args, true)) {
         seedDemo($pdo);
     }
 }
-echo "\nListo. Entra a " . "http://localhost/attendio/\n";
+echo "\nListo. Entra al sistema y cambia la contraseña de admin en Mi perfil.\n";
 
 function seedDemo(PDO $pdo): void
 {
